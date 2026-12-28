@@ -13,6 +13,7 @@ import LeanLinter.Checks.Universe
 import LeanLinter.Checks.Trust
 import LeanLinter.Checks.Diamond
 import LeanLinter.Checks.ProofClone
+import LeanLinter.Checks.UnusedPublic
 
 /-!
 # lean-linter
@@ -27,10 +28,12 @@ namespace LeanLinter
 /-- The version of lean-linter. -/
 def version : String := "0.5.4"
 
-/-- Every check, in the order they run and are reported. -/
+/-- Every check, in the order they run and are reported. Those marked `optIn` run only when
+`--checks` names them. -/
 def allChecks : List Check :=
   [mislabelCheck, namespaceCheck, nameShapeCheck, docMislabelCheck, docRefsCheck, deprecationCheck,
    duplicateCheck, duplicateSymCheck, duplicateInstanceCheck, deadPrivateCheck, opMismatchCheck,
-   docIffCheck, vacuousCheck, universeCheck, trustCheck, diamondCheck, proofCloneCheck, proofVariantCheck]
+   docIffCheck, vacuousCheck, universeCheck, trustCheck, diamondCheck, proofCloneCheck, proofVariantCheck,
+   unusedPublicCheck]
 
 end LeanLinter

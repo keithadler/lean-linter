@@ -22,6 +22,7 @@ universe	Fixtures.restricted_univ
 trust	Fixtures.ax_demo
 trust	Fixtures.sorry_demo
 trust	Fixtures.native_demo
+trust	UnusedPublicFix.slowSpec
 diamond	Fixtures.pointedNatA
 diamond	Fixtures.witBoolA
 proof-clone	Fixtures.clone_a

@@ -50,10 +50,12 @@ structure Ctx where
   env : Environment
   decls : Array Decl
 
-/-- A check: a name for the command line, a one-line summary for `--list`, and the check itself. -/
+/-- A check: a name for the command line, a one-line summary for `--list`, and the check itself.
+An opt-in check runs only when `--checks` names it. -/
 structure Check where
   name : String
   summary : String
+  optIn : Bool := false
   run : Ctx → IO (Array Finding)
 
 /-- A finding about `d`. -/

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+One new check, opt-in.
+
+- `unused-public`: a public definition that nothing uses and no theorem mentions. `dead-private` covers private code only, so a public helper with a wrong formula and no theorem about it went unreported. A docstring line `Unused: reason` keeps a definition on purpose.
+- Checks can now be opt-in: `--list` marks them, and they run only when `--checks` names them. What a default run reports has not changed.
+
 ## 0.5.4
 
 Builds on Lean 4.37. In 4.37 the imported constants of an environment are stored in a trie, and `env.constants.map₁.toList`, which the `doc-refs` check used to collect every known name, no longer exists. The check now reads each imported module's `constNames`, which every Lean the linter builds with has. The test passes with 28 findings on 4.29.1, 4.36.0 and 4.37.0-rc1. No change to what the checks report.
