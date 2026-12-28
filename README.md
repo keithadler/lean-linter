@@ -97,6 +97,7 @@ finding is one JSON object per line instead:
 | `diamond` | Two instances of one type that are not definitionally equal, so instance search picks one by import order. | two `Wit Bool` instances giving different values |
 | `proof-clone` | Two theorems with different statements and names, whose compiled proofs apply the same five or more lemmas in the same order: an argument copied and edited, for `Array` and for `Vector`, or for a statement and the same with one more hypothesis. Tactic-written terms are mostly too different to match. | `any_eq'` for `Array` and for `Vector` |
 | `proof-variant` | The same, where the names differ in one word (`sum_push` and `prod_push`, `Array.any_eq'` and `Vector.any_eq'`): a family written on purpose, listed apart so `proof-clone` stays the short list. | `max_add_left` and `max_add_right` |
+| `unused-public` *(opt-in)* | A public definition that nothing uses and no theorem mentions, so a mistake in it would go unnoticed. Runs only when `--checks` names it. | a formula transcribed from a paper, with no theorem about it |
 
 `lean-linter --list` prints the checks; `--checks mislabel,doc-refs` runs only some.
 
@@ -110,7 +111,7 @@ as a duplicate.
 ```text
 lean-linter [options] Module...
 
-  --checks a,b,...   run only these checks (see --list)
+  --checks a,b,...   run only these checks (see --list); the only way to run an opt-in check
   --root Prefix      report on modules under Prefix (repeatable); the default is the first
                      component of each module given, e.g. Mathlib for Mathlib.Order.Basic
   --json             print findings as JSON lines instead of tab-separated text
@@ -140,6 +141,7 @@ each finding is something to read rather than a verdict.
 - **`doc-refs`, `dead-private`** find real rot, mixed with things they cannot see through: notation
   written in backticks, and lemmas used by a tactic that looks them up by name (`aesop` rules,
   `simproc`s) without any term mentioning them.
+- **`unused-public`** is for applications and formalizations, where every definition should have a use or a theorem. In a library, most of what it lists is there for users. It cannot say a definition is wrong, only that nothing would notice. To keep one on purpose, put a line `Unused: reason` in its docstring.
 
 - **`deprecation`** only reports aliases whose authors switched off Lean's own warning, so on a library that heeds that warning it is nearly silent, and on Mathlib every hit was a rename in progress.
 
@@ -186,7 +188,7 @@ lake build          # the library and the lean-linter executable
 
 `test/LeanLinterTest/Fixtures.lean` has one example of each problem and a correct twin of each.
 `test/run.sh` checks that the linter reports exactly the examples, as listed in
-`test/expected.tsv`.
+`test/expected.tsv`. Opt-in checks have their own fixture module and `test/expected-opt-in.tsv`.
 
 To add a check, write `def myCheck : Check` in a new file under `LeanLinter/Checks/`. Its
 module docstring should explain what it reports, how it decides, and its known false positives.

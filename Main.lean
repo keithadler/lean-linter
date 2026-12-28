@@ -20,7 +20,7 @@ by default is every module under the first component of each module given (`Math
 project that requires lean-linter, or `lake env path/to/lean-linter MyLib` in any other.
 
 options:
-  --checks a,b,...   run only these checks (see --list)
+  --checks a,b,...   run only these checks (see --list); the only way to run an opt-in check
   --root Prefix      report on modules under Prefix (repeatable)
   --json             print findings as JSON lines instead of tab-separated text
   --list             list the checks and exit
@@ -47,7 +47,7 @@ def parseArgs : List String → CliOptions → Parsed
   | "--root" :: p :: rest, opts => parseArgs rest { opts with roots := opts.roots.push p.toName }
   | "--json" :: rest, opts => parseArgs rest { opts with json := true }
   | "--list" :: _, _ =>
-    .exit ("\n".intercalate (allChecks.map fun c => s!"{c.name}{"".pushn ' ' (20 - c.name.length)}{c.summary}")) 0
+    .exit ("\n".intercalate (allChecks.map fun c => s!"{c.name}{"".pushn ' ' (20 - c.name.length)}{c.summary}{if c.optIn then " (opt-in)" else ""}")) 0
   | "--version" :: _, _ => .exit s!"lean-linter {version}" 0
   | "-h" :: _, _ | "--help" :: _, _ => .exit usage 0
   | arg :: rest, opts =>
@@ -71,7 +71,7 @@ unsafe def main (args : List String) : IO UInt32 := do
     IO.eprintln usage
     return 2
   let checks ← match opts.checks with
-    | none => pure allChecks
+    | none => pure (allChecks.filter (!·.optIn))
     | some names =>
       match names.find? (fun n => !allChecks.any (·.name == n)) with
       | some bad => IO.eprintln s!"unknown check `{bad}`; `lean-linter --list` shows them"; return 2
