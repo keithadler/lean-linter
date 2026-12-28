@@ -26,7 +26,7 @@ nowhere, things stated twice, and private code nothing uses. See `README.md`.
 namespace LeanLinter
 
 /-- The version of lean-linter. -/
-def version : String := "0.5.4"
+def version : String := "0.6.0"
 
 /-- Every check, in the order they run and are reported. Those marked `optIn` run only when
 `--checks` names them. -/

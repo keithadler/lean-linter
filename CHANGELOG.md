@@ -1,11 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.6.0
 
 One new check, opt-in.
 
 - `unused-public`: a public definition that nothing uses and no theorem mentions. `dead-private` covers private code only, so a public helper with a wrong formula and no theorem about it went unreported. A docstring line `Unused: reason` keeps a definition on purpose.
 - Checks can now be opt-in: `--list` marks them, and they run only when `--checks` names them. What a default run reports has not changed.
+
+The test passes on 4.29.1, 4.36.0 and 4.37.1.
 
 ## 0.5.4
 
