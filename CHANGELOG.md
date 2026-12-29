@@ -1,10 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.7.0
 
-- New check `duplicate-def`: two definitions with the same type and body, and theorems that differ only in which copy they are about. `duplicate` compares statements as written, so a definition copied into a second file hid itself and every lemma copied with it.
+One new check, on by default, so a run may report more than 0.6.0 did.
+
+- `duplicate-def`: two definitions with the same type and body, and theorems that differ only in which copy they are about. `duplicate` compares statements as written, so a definition copied into a second file hid itself and every lemma copied with it.
 - `trust` names the tactic that was used. It reported `bv_decide` proofs as "uses `native_decide`", which their source never mentions. On older Lean, where both tactics leave the same axiom, the message names both.
 - Developed on Lean 4.37.1.
+
+The test passes on 4.35.0, 4.36.0 and 4.37.1.
 
 ## 0.6.0
 

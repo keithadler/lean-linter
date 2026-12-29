@@ -2,7 +2,8 @@
 
 **Find what the type checker cannot: lemmas whose names say the opposite of their statements,
 docstrings that describe the wrong property or point at declarations that no longer exist,
-deprecations that lead to other deprecations, things stated twice, and private code nothing uses.**
+deprecations that lead to other deprecations, things stated or defined twice, and private code
+nothing uses.**
 
 Lean checks that every proof is correct. It does not check that `foo_left` is about the left,
 that a lemma called `_iff` is an `↔`, or that the name in a docstring still exists. Those mistakes
@@ -28,6 +29,20 @@ Run on Mathlib and on Lean's own library in October 2026, it found, among others
 - In Lean core, `Std.Roc.lower_le_of_mem` (and its `Roo`, `Roi` twins) concludes `r.lower < a`,
   and `List.findIdx?_eq_fst_find?_zipIdx` uses `.2`, the second component.
 
+It also finds code that was copied instead of shared. In Lean core, `Lean.Elab.Do.mkUserNameFor`
+and `Lean.Elab.Term.mkUserNameFor` are the same function, defined in two files. A definition copied
+this way usually brings its lemmas along, and those look unrelated to a search for repeated
+statements, because each names its own copy:
+
+```lean
+-- in one file                                        -- in another
+def A.weight (t : Nat) (p : Nat × Nat) : Nat :=       def B.weight (t : Nat) (p : Nat × Nat) : Nat :=
+  p.1 + t * p.2                                         p.1 + t * p.2
+theorem A.weight_zero (p) : A.weight 0 p = p.1        theorem B.weight_zero (p) : B.weight 0 p = p.1
+```
+
+`duplicate-def` reports both pairs.
+
 ## Quick start
 
 In a Lake project, add the dependency to `lakefile.toml`:
@@ -36,7 +51,7 @@ In a Lake project, add the dependency to `lakefile.toml`:
 [[require]]
 name = "lean-linter"
 git = "https://github.com/keithadler/lean-linter"
-rev = "v0.6.0"
+rev = "v0.7.0"
 ```
 
 Then build your library and lint it:
