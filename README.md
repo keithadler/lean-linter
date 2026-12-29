@@ -104,6 +104,7 @@ finding is one JSON object per line instead:
 | `duplicate-sym` | The same, with one stated backwards: `a = b` against `b = a`. | `x + 0 = x` and `x = x + 0` |
 | `duplicate-instance` | Two instances of the same type. | two `Pointed Nat` instances |
 | `duplicate-def` | Two definitions with the same type and body, neither using the other, or two theorems that differ only in which copy they are about. | `weight` defined in two files, and `weight_mono` proved in both |
+| `near-duplicate-def` | A definition that is another one with a parameter added and passed along to the functions it calls. | `Rooted.walk a r n` with the body of `Plain.walk a n` |
 | `dead-private` | A private theorem or definition that nothing refers to. | a helper left behind by a refactor |
 | `vacuous` | A statement that says nothing: conclusion `True`, a hypothesis `False`, or two hypotheses `p` and `¬p`. Both sides of an `=` being the same term is reported too, since it is usually an abbreviation-unfolding lemma and sometimes a lemma that proves nothing. | `foo (h : p) (h' : ¬p) : 1 = 2` |
 | `universe` | A public theorem or definition with a binder `α : Type` and no universe parameters, so it cannot be used for a type in a higher universe. A file with eight or more is reported once. | `{R : Type}` where its neighbors say `Type*` |
@@ -157,6 +158,9 @@ each finding is something to read rather than a verdict.
 - **`duplicate-def`** is exact about what it compares, but equal formulas can be two different ideas:
   two units that convert by the same factor, or an operation and its named special case. Copied
   structures are different types to Lean, so nothing about them matches.
+- **`near-duplicate-def`** compares bodies, and takes functions of the same name to correspond. A
+  finding means the two have the same shape, not that one can replace the other: look at the
+  functions they call. Where the general version covers the special one, define the second from it.
 - **`doc-refs`, `dead-private`** find real rot, mixed with things they cannot see through: notation
   written in backticks, and lemmas used by a tactic that looks them up by name (`aesop` rules,
   `simproc`s) without any term mentioning them.

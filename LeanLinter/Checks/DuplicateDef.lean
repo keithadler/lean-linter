@@ -65,13 +65,13 @@ where
 
 /-- Does this definition produce a type, as `def Additive (α : Type u) := α` does? A predicate,
 which produces a `Prop`, does not count. -/
-private def definesType (ci : ConstantInfo) : Bool :=
+def definesType (ci : ConstantInfo) : Bool :=
   match conclusion ci.type with
   | .sort u => !u.isZero
   | _ => false
 
 /-- Can a hand-written definition with the same type and value as `ci` be called a copy of it? -/
-private def isSubstantial (env : Environment) (ci : ConstantInfo) : Bool :=
+def isSubstantial (env : Environment) (ci : ConstantInfo) : Bool :=
   match ci with
   | .defnInfo v => !definesType ci && visibleSize env v.value ≥ minBodySize
   | _ => false
@@ -121,7 +121,7 @@ private partial def canonicalize (env : Environment) (inTarget : Name → Bool) 
     | none => { s with first := s.first.insert key n }
 
 /-- Is `d` an instance? One that is `local` or `scoped` elsewhere is recognized by its class. -/
-private def isInstanceLike (env : Environment) (d : Decl) : Bool :=
+def isInstanceLike (env : Environment) (d : Decl) : Bool :=
   Meta.isInstanceCore env d.name || (conclusion d.info.type).getAppFn.constName?.any (isClass env)
 
 /-- `` `a` (Module:12), `b` (Other:34) `` -/

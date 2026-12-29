@@ -19,6 +19,9 @@ duplicate-def	Fixtures.CopyA.pick
 duplicate-def	Fixtures.CopyA.total
 duplicate-def	Fixtures.CopyA.weight_zero
 duplicate-def	UnusedPublicFix.growthRhs
+near-duplicate-def	Fixtures.Rooted.walk
+near-duplicate-def	Fixtures.Rooted.path
+near-duplicate-def	Fixtures.Rooted.walkPos
 dead-private	Fixtures.unused_helper
 op-mismatch	Fixtures.swapped_mul_law
 doc-iff	Fixtures.doc_iff_demo

@@ -113,6 +113,48 @@ def maxDepth : Nat := 65536
 def maxWidth : Nat := 65536
 end CopyB
 
+/-! ## `near-duplicate-def` -/
+
+namespace Plain
+def step (a n : Nat) : Nat := a * n + 7
+def walk (a n : Nat) (start : Nat) : Nat := step a n + start * step a (n + 1)
+/-- Recursive, so its body is in a definition Lean generated. -/
+def path (a : Nat) : Nat → List Nat
+  | 0 => [step a 0]
+  | n + 1 => step a n :: path a n
+def sum (a : Nat) (l : List Nat) : Nat := go l (a + 1)
+where go : List Nat → Nat → Nat
+  | [], acc => acc
+  | x :: l, acc => go l (acc + x)
+end Plain
+
+namespace Rooted
+/-- Not reported: it does something of its own with `r`. -/
+def step (a r n : Nat) : Nat := (a + r) * n + 7
+/-- `Plain.walk`, with `r` passed along. -/
+def walk (a r n : Nat) (start : Nat) : Nat := step a r n + start * step a r (n + 1)
+def path (a r : Nat) : Nat → List Nat
+  | 0 => [step a r 0]
+  | n + 1 => step a r n :: path a r n
+/-- `Plain.walk`, with `r` passed along and a hypothesis about it. -/
+def walkPos (a r n : Nat) (_h : 0 < r) (start : Nat) : Nat := step a r n + start * step a r (n + 1)
+/-- Not reported: the arguments are the other way round. -/
+def walkBack (a r n : Nat) (start : Nat) : Nat := step a r (n + 1) + start * step a r n
+/-- Not reported: a use of `Plain.walk`, not a copy. -/
+def walkFrom (a r n : Nat) (start : Nat) : Nat := Plain.walk a n start + step a r n
+/-- Not reported: the helper has the same name and does something else. -/
+def sum (a r : Nat) (l : List Nat) : Nat := go r l (a + 1)
+where go (r : Nat) : List Nat → Nat → Nat
+  | [], acc => acc
+  | x :: l, acc => go r l (acc * x + r)
+end Rooted
+
+/-- Not reported, here and below: the two are alike only in being mostly proofs. -/
+def boundedA (a : Nat) : { n : Nat // a ≤ n ∧ 0 ≤ n } :=
+  ⟨a, And.intro (Nat.le_refl a) (Nat.zero_le a)⟩
+def boundedB (a b : Nat) (_h : b ≤ a) : { n : Nat // a ≤ n ∧ 0 ≤ n } :=
+  ⟨a, And.intro (Nat.le_trans (Nat.le_refl a) (Nat.le_refl a)) (Nat.zero_le a)⟩
+
 /-! ## `dead-private` -/
 
 private theorem unused_helper : 1 + 1 = 2 := rfl

@@ -6,6 +6,7 @@ import LeanLinter.Checks.Docs
 import LeanLinter.Checks.Deprecation
 import LeanLinter.Checks.Duplicates
 import LeanLinter.Checks.DuplicateDef
+import LeanLinter.Checks.NearDuplicateDef
 import LeanLinter.Checks.DeadPrivate
 import LeanLinter.Checks.Operations
 import LeanLinter.Checks.DocShape
@@ -33,8 +34,8 @@ def version : String := "0.7.0"
 `--checks` names them. -/
 def allChecks : List Check :=
   [mislabelCheck, namespaceCheck, nameShapeCheck, docMislabelCheck, docRefsCheck, deprecationCheck,
-   duplicateCheck, duplicateSymCheck, duplicateInstanceCheck, duplicateDefCheck, deadPrivateCheck,
-   opMismatchCheck, docIffCheck, vacuousCheck, universeCheck, trustCheck, diamondCheck, proofCloneCheck, proofVariantCheck,
+   duplicateCheck, duplicateSymCheck, duplicateInstanceCheck, duplicateDefCheck, nearDuplicateDefCheck,
+   deadPrivateCheck, opMismatchCheck, docIffCheck, vacuousCheck, universeCheck, trustCheck, diamondCheck, proofCloneCheck, proofVariantCheck,
    unusedPublicCheck]
 
 end LeanLinter
