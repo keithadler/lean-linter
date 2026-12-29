@@ -1,3 +1,5 @@
+import Std.Tactic.BVDecide
+
 /-!
 One example of every problem `lean-linter` reports, and a correct twin of each that it must not
 report. `test/run.sh` checks the output against `test/expected.tsv`.
@@ -102,6 +104,7 @@ theorem doc_iff_ok (n : Nat) : 0 < n ↔ n ≠ 0 := by omega
 axiom ax_demo : 0 < 1
 theorem sorry_demo : 3 + 3 = 6 := sorry
 theorem native_demo : 10 + 10 = 20 := by native_decide
+theorem bv_demo (x y : BitVec 8) : x + y = (x ^^^ y) + 2 * (x &&& y) := by bv_decide
 theorem trust_ok : 4 + 4 = 8 := by omega
 
 /-! ## `diamond` -/

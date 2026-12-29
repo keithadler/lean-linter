@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `trust` names the tactic that was used. It reported `bv_decide` proofs as "uses `native_decide`", which their source never mentions. On older Lean, where both tactics leave the same axiom, the message names both.
+- Developed on Lean 4.37.1.
+
 ## 0.6.0
 
 One new check, opt-in.
