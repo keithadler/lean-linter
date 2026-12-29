@@ -41,7 +41,8 @@ def A.weight (t : Nat) (p : Nat × Nat) : Nat :=       def B.weight (t : Nat) (p
 theorem A.weight_zero (p) : A.weight 0 p = p.1        theorem B.weight_zero (p) : B.weight 0 p = p.1
 ```
 
-`duplicate-def` reports both pairs.
+`duplicate-def` reports both pairs. If the second file had also added a parameter and passed it along,
+`near-duplicate-def` would report that definition and name the parameter.
 
 ## Quick start
 
@@ -51,7 +52,7 @@ In a Lake project, add the dependency to `lakefile.toml`:
 [[require]]
 name = "lean-linter"
 git = "https://github.com/keithadler/lean-linter"
-rev = "v0.7.0"
+rev = "v0.8.0"
 ```
 
 Then build your library and lint it:

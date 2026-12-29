@@ -1,8 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.8.0
 
-- New check `near-duplicate-def`: a definition that is another one with a parameter added and passed along to the functions it calls, as when a file is copied to handle a more general case. `duplicate-def` needs the two to be the same.
+One new check, on by default, so a run may report more than 0.7.0 did.
+
+- `near-duplicate-def`: a definition that is another one with a parameter added and passed along to the functions it calls, as when a file is copied to handle a more general case. `duplicate-def` needs the two to be the same.
+
+The test passes on 4.35.0, 4.36.0 and 4.37.1.
 
 ## 0.7.0
 
