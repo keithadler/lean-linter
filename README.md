@@ -52,7 +52,7 @@ In a Lake project, add the dependency to `lakefile.toml`:
 [[require]]
 name = "lean-linter"
 git = "https://github.com/keithadler/lean-linter"
-rev = "v0.8.0"
+rev = "v0.8.1"
 ```
 
 Then build your library and lint it:

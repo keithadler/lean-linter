@@ -39,29 +39,33 @@ def minBodySize : Nat := 5
 
 /-- Roughly how much of `e` a person wrote: its nodes without implicit and instance arguments,
 with a numeral counting as one. With `expand`, a constant Lean generated counts for its body: the
-body of a recursive definition is moved into one. -/
-partial def visibleSize (env : Environment) (e : Expr) (expand := true) : Nat :=
+body of a recursive definition is moved into one. Counting starts from `n` and stops at `cap`,
+because a term that shares subterms can have exponentially many nodes. -/
+partial def visibleSize (env : Environment) (e : Expr) (expand := true) (cap := minBodySize)
+    (n := 0) : Nat :=
+  if n ≥ cap then n else
   match e with
-  | .mdata _ b | .proj _ _ b => visibleSize env b expand + (if e.isMData then 0 else 1)
-  | .lam _ _ b _ => visibleSize env b expand
-  | .forallE _ t b _ => visibleSize env t expand + visibleSize env b expand + 1
-  | .letE _ _ v b _ => visibleSize env v expand + visibleSize env b expand + 1
+  | .mdata _ b => visibleSize env b expand cap n
+  | .proj _ _ b => visibleSize env b expand cap (n + 1)
+  | .lam _ _ b _ => visibleSize env b expand cap n
+  | .forallE _ t b _ => visibleSize env b expand cap (visibleSize env t expand cap (n + 1))
+  | .letE _ _ v b _ => visibleSize env b expand cap (visibleSize env v expand cap (n + 1))
   | .app .. =>
     let fn := e.getAppFn
-    if fn.isConstOf ``OfNat.ofNat then 1 else
+    if fn.isConstOf ``OfNat.ofNat then n + 1 else
     let type? := fn.constName?.bind env.find? |>.map (·.type)
-    go type? e.getAppArgs.toList (visibleSize env fn expand)
+    go type? e.getAppArgs.toList (visibleSize env fn expand cap n)
   | .const c _ =>
     match expand && isGeneratedName c, env.find? c with
-    | true, some (.defnInfo v) => visibleSize env v.value (expand := false)
-    | _, _ => 1
-  | _ => 1
+    | true, some (.defnInfo v) => visibleSize env v.value false cap n
+    | _, _ => n + 1
+  | _ => n + 1
 where
   go : Option Expr → List Expr → Nat → Nat
     | some (.forallE _ _ b bi), a :: as, n =>
-      go (some b) as (if bi.isExplicit then n + visibleSize env a expand else n)
+      go (some b) as (if bi.isExplicit then visibleSize env a expand cap n else n)
     | some (.mdata _ t), as, n => go (some t) as n
-    | _, as, n => as.foldl (fun n a => n + visibleSize env a expand) n
+    | _, as, n => as.foldl (fun n a => visibleSize env a expand cap n) n
 
 /-- Does this definition produce a type, as `def Additive (α : Type u) := α` does? A predicate,
 which produces a `Prop`, does not count. -/

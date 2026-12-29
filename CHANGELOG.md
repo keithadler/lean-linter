@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.1
+
+Fixes a hang. No change to what the checks report.
+
+- `mislabel`, and in principle `duplicate-def`, could run practically forever on a library whose statements or definitions reuse large subterms. Lean stores a repeated subterm once, but these checks walked it again at every place it occurs, which takes exponential time when such terms are nested. Found on `Analysis/JiangSu` and `Analysis/Pureness` in openai/math, where `mislabel` had not finished after nine minutes; it now takes two seconds.
+- The test includes terms that would take 2¹⁰⁰ steps to walk that way.
+
+The test passes on 4.34.1, 4.35.0, 4.36.0 and 4.37.1.
+
 ## 0.8.0
 
 One new check, on by default, so a run may report more than 0.7.0 did.

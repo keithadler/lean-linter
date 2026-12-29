@@ -1,2 +1,3 @@
 import LeanLinterTest.Fixtures
 import LeanLinterTest.UnusedPublic
+import LeanLinterTest.Shared

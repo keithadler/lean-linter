@@ -73,24 +73,12 @@ are proofs, so neither is. -/
 private def nameable (env : Environment) (c : Name) : Bool :=
   !(Meta.isInstanceCore env c || (lastString c).startsWith "inst" || (env.find? c).any (·.isThm))
 
-/-- The constants `c` that occur as `¬ c ...` in `e`. -/
-def negatedHeads (e : Expr) : Std.HashSet Name :=
-  let rec go (e : Expr) (acc : Std.HashSet Name) : Std.HashSet Name :=
-    match e with
-    | .app f a =>
-      let acc := if f.isConstOf ``Not then
-        match a.getAppFn.constName? with
-        | some c => acc.insert c
-        | none => acc
-      else acc
-      go a (go f acc)
-    | .forallE _ t b _ => go b (go t acc)
-    | .lam _ t b _ => go b (go t acc)
-    | .mdata _ b => go b acc
-    | .letE _ t v b _ => go b (go v (go t acc))
-    | .proj _ _ b => go b acc
-    | _ => acc
-  go e {}
+/-- Does `¬ c ...` occur in `e`? `Expr.find?` looks at a shared subterm once; following every path
+to it can take time exponential in the size of `e`. -/
+def negatesConst (e : Expr) (c : Name) : Bool :=
+  (e.find? fun
+    | .app (.const ``Not _) a => a.getAppFn.isConstOf c
+    | _ => false).isSome
 
 /-- `Even`/`Odd`: the one pair where negating a predicate gives its opposite. -/
 def parityWords (a b : String) : Bool :=
@@ -103,14 +91,13 @@ def mislabel (ctx : Ctx) : IO (Array Finding) := do
     let words := nameTokens d.name
     let used := usedConstants d.info.type
     let usedLast : Std.HashSet String := used.foldl (·.insert <| lowFirst <| lastString ·) {}
-    let negated := negatedHeads d.info.type
     for c in used do
       let last := lastString c
       if last.length < 3 || words.contains (lowFirst last) || !nameable ctx.env c then continue
       for m in mirrors last do
         let mirror := c.getPrefix.str m
-        if negated.contains c && parityWords last m then continue
         if words.contains (lowFirst m) && !usedLast.contains (lowFirst m) && ctx.env.contains mirror then
+          if parityWords last m && negatesConst d.info.type c then continue
           out := out.push <| ctx.finding "mislabel" d
             s!"the name says `{mirror}` but the statement uses `{c}` and never `{m}`"
   return out
