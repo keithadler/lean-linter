@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New check `duplicate-def`: two definitions with the same type and body, and theorems that differ only in which copy they are about. `duplicate` compares statements as written, so a definition copied into a second file hid itself and every lemma copied with it.
 - `trust` names the tactic that was used. It reported `bv_decide` proofs as "uses `native_decide`", which their source never mentions. On older Lean, where both tactics leave the same axiom, the message names both.
 - Developed on Lean 4.37.1.
 

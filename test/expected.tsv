@@ -13,6 +13,12 @@ duplicate-sym	Fixtures.sym_a
 duplicate-instance	Fixtures.pointedNatA
 duplicate-instance	Fixtures.witBoolA
 duplicate-instance	Fixtures.witNatA
+duplicate-def	Fixtures.CopyA.weight
+duplicate-def	Fixtures.CopyA.heavier
+duplicate-def	Fixtures.CopyA.pick
+duplicate-def	Fixtures.CopyA.total
+duplicate-def	Fixtures.CopyA.weight_zero
+duplicate-def	UnusedPublicFix.growthRhs
 dead-private	Fixtures.unused_helper
 op-mismatch	Fixtures.swapped_mul_law
 doc-iff	Fixtures.doc_iff_demo

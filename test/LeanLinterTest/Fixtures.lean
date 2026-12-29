@@ -70,6 +70,49 @@ instance pointedNatA : Pointed Nat := ⟨0⟩
 instance pointedNatB : Pointed Nat := ⟨1⟩
 instance pointedBool : Pointed Bool := ⟨true⟩
 
+/-! ## `duplicate-def` -/
+
+namespace CopyA
+def weight (t : Nat) (p : Nat × Nat) : Nat := p.1 + t * p.2
+/-- Uses a copied definition, so it is a copy only once `weight` is recognized as one. -/
+def heavier (t : Nat) (p q : Nat × Nat) : Prop := weight t p < weight t q
+/-- Has a matcher of its own. -/
+def pick : Nat ⊕ Nat → Nat → Nat
+  | .inl a, b => a * b + 1
+  | .inr a, b => a + b * 2
+/-- Recursive. -/
+def total : List Nat → Nat
+  | [] => 0
+  | a :: l => a * a + total l
+theorem weight_zero (p : Nat × Nat) : weight 0 p = p.1 := by simp [weight]
+/-- A type synonym; `CopyB.Tag` is another, on purpose. -/
+def Tag (α : Type u) : Type u := α × (Nat → α × Nat)
+theorem tag_ext (a b : Tag Nat) (h : a.1 = b.1) (h' : a.2 = b.2) : a = b := Prod.ext h h'
+end CopyA
+
+namespace CopyB
+def weight (s : Nat) (q : Nat × Nat) : Nat := q.1 + s * q.2
+def heavier (t : Nat) (p q : Nat × Nat) : Prop := weight t p < weight t q
+def pick : Nat ⊕ Nat → Nat → Nat
+  | .inl a, b => a * b + 1
+  | .inr a, b => a + b * 2
+def total : List Nat → Nat
+  | [] => 0
+  | a :: l => a * a + total l
+theorem weight_at_zero (p : Nat × Nat) : weight 0 p = p.1 := by simp [weight]
+/-- Not reported: a definition of a type. -/
+def Tag (α : Type u) : Type u := α × (Nat → α × Nat)
+/-- Not reported: about a different type from `CopyA.tag_ext`. -/
+theorem tag_ext (a b : Tag Nat) (h : a.1 = b.1) (h' : a.2 = b.2) : a = b := Prod.ext h h'
+/-- Not reported: a different formula. -/
+def weight' (t : Nat) (p : Nat × Nat) : Nat := p.2 + t * p.1
+/-- Not reported: defined from the original. -/
+def weightAlias (t : Nat) (p : Nat × Nat) : Nat := CopyA.weight t p
+/-- Not reported: these are the same number, which says nothing about what it is for. -/
+def maxDepth : Nat := 65536
+def maxWidth : Nat := 65536
+end CopyB
+
 /-! ## `dead-private` -/
 
 private theorem unused_helper : 1 + 1 = 2 := rfl
