@@ -1,3 +1,6 @@
 import LeanLinterTest.Fixtures
+import LeanLinterTest.Audit
+import LeanLinterTest.FakeLiteral
+import LeanLinterTest.FakeOperator
 import LeanLinterTest.UnusedPublic
 import LeanLinterTest.Shared

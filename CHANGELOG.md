@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.9.0
+
+Two new checks, on by default, so a run may report more than 0.8.1 did, and a report on a single theorem.
+
+- `--audit Theorem`: what a theorem asks you to read. Its statement with and without notation, every definition it rests on outside Lean and Mathlib, its axioms, and what the checks find in those. The proofs it rests on are run through the kernel again by `leanchecker`, and Mathlib is recognized by where it was installed from, not by its name. `--trust Library` leaves out another library, `--no-recheck` the second look at the proofs.
+- `fake-literal`: a numeral that is not the number it is printed as. A local `OfNat Nat 1` instance with value `0` gives a theorem that prints as `0 = 1`, uses no axioms and passes every external checker, because it says `0 = 0`. The check asks the kernel for the value of each numeral, so an instance whose type hides what it is (David Budden's example, now a fixture) is found too.
+- `fake-operator`: the same for operators, such as a local `+` on `Nat` that returns its first argument, which proves `x + 2 = x`. The usual operator is looked up in an environment with only Lean's `Init`, so the linted library cannot change it.
+- Neither reports anything in Mathlib or Lean core.
+
+The test passes on 4.36.0 and 4.37.1.
+
 ## 0.8.1
 
 Fixes a hang. No change to what the checks report.

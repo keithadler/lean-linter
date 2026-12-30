@@ -1,0 +1,29 @@
+Audit of theorem `AuditFix.clean` (LeanLinterTest.Audit:45)
+
+STATEMENT
+
+  As displayed:
+    AuditFix.clean (a b : Nat) : a + b = b + a
+
+  Without notation:
+    AuditFix.clean (a b : Nat) : Eq (HAdd.hAdd a b) (HAdd.hAdd b a)
+
+PROOFS: rechecked by leanchecker, 1 module
+
+FINDINGS: none
+
+AXIOMS: none
+
+TRUSTED LIBRARIES
+
+  Init: part of Lean
+  Std: part of Lean
+  Lean: part of Lean
+
+TO READ: nothing beyond the statement
+
+  It uses only what the trusted libraries define.
+
+NOT CHECKED
+
+  Whether these definitions are the right ones. That takes reading them.

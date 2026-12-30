@@ -14,6 +14,8 @@ import LeanLinter.Checks.Vacuous
 import LeanLinter.Checks.Universe
 import LeanLinter.Checks.Trust
 import LeanLinter.Checks.Diamond
+import LeanLinter.Checks.FakeLiteral
+import LeanLinter.Checks.FakeOperator
 import LeanLinter.Checks.ProofClone
 import LeanLinter.Checks.UnusedPublic
 
@@ -28,14 +30,15 @@ nowhere, things stated twice, and private code nothing uses. See `README.md`.
 namespace LeanLinter
 
 /-- The version of lean-linter. -/
-def version : String := "0.8.1"
+def version : String := "0.9.0"
 
 /-- Every check, in the order they run and are reported. Those marked `optIn` run only when
 `--checks` names them. -/
 def allChecks : List Check :=
   [mislabelCheck, namespaceCheck, nameShapeCheck, docMislabelCheck, docRefsCheck, deprecationCheck,
    duplicateCheck, duplicateSymCheck, duplicateInstanceCheck, duplicateDefCheck, nearDuplicateDefCheck,
-   deadPrivateCheck, opMismatchCheck, docIffCheck, vacuousCheck, universeCheck, trustCheck, diamondCheck, proofCloneCheck, proofVariantCheck,
+   deadPrivateCheck, opMismatchCheck, docIffCheck, vacuousCheck, universeCheck, trustCheck, diamondCheck, fakeLiteralCheck, fakeOperatorCheck,
+   proofCloneCheck, proofVariantCheck,
    unusedPublicCheck]
 
 end LeanLinter

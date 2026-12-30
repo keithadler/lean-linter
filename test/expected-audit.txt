@@ -1,0 +1,66 @@
+Audit of theorem `AuditFix.main` (LeanLinterTest.Audit:40)
+
+STATEMENT
+
+  As displayed:
+    AuditFix.main (s : AuditFix.State) : (fun s n => AuditFix.Good s ∧ n = n + 0) s AuditFix.bounded.val
+
+  Without notation:
+    AuditFix.main (s : AuditFix.State) :
+      (fun (s : AuditFix.State) (n : Nat) => And (AuditFix.Good s) (Eq n (HAdd.hAdd n (0 : Nat)))) s
+        (Subtype.val AuditFix.bounded)
+
+PROOFS: rechecked by leanchecker, 1 module
+
+FINDINGS: none
+
+AXIOMS: 1 beyond Lean's own
+
+  AuditFix.assumed (LeanLinterTest.Audit:36)  <- not one of Lean's own
+
+TRUSTED LIBRARIES
+
+  Init: part of Lean
+  Std: part of Lean
+  Lean: part of Lean
+
+TO READ: 6 declarations, 16 lines
+
+  The statement means what it says only if these do. What the trusted libraries define is
+  not listed.
+
+  structure `AuditFix.State` (LeanLinterTest.Audit:11)
+  uses `AuditFix.Colour`
+    /-- Listed once, not again for its constructor and projections. -/
+    structure State where
+      score : Nat
+      colour : Colour
+
+  definition `AuditFix.Good` (LeanLinterTest.Audit:24)
+  uses `AuditFix.State`, `AuditFix.limit`, `AuditFix.State.isRed`
+    /-- Listed, with what it uses. -/
+    def Good (s : State) : Prop := s.score < limit ∧ s.isRed = true
+
+  definition `AuditFix.bounded` (LeanLinterTest.Audit:30)
+  uses `AuditFix.limit`
+    /-- Listed: its value contains a proof, but `limit_pos` is still left out. -/
+    def bounded : { n : Nat // 0 < n } := ⟨limit, limit_pos⟩
+
+  inductive `AuditFix.Colour` (LeanLinterTest.Audit:8)
+    /-- Listed: a field of `State` has this type. -/
+    inductive Colour | red | black
+
+  definition `AuditFix.limit` (LeanLinterTest.Audit:16)
+    /-- Listed: `Good` uses it, though the statement does not mention it. -/
+    def limit : Nat := 10
+
+  definition `AuditFix.State.isRed` (LeanLinterTest.Audit:19)
+  uses `AuditFix.State`, `AuditFix.Colour`
+    private def State.isRed (s : State) : Bool :=
+      match s.colour with
+      | .red => true
+      | .black => false
+
+NOT CHECKED
+
+  Whether these definitions are the right ones. That takes reading them.
